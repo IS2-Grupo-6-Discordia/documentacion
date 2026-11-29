@@ -51,6 +51,7 @@ Cada ADR tiene contexto, decisión, alternativas descartadas y consecuencias.
 | [0014](adr/0014-api-gateway-con-krakend.md) | API Gateway con KrakenD CE |
 | [0015](adr/0015-lenguajes-y-bases-de-datos.md) | Lenguajes y bases de datos de cada servicio |
 | [0016](adr/0016-despliegue-en-la-nube.md) | Despliegue en la nube: Render, Supabase, Atlas, Upstash, LiveKit Cloud, Vercel y Cloudflare |
+| [0017](adr/0017-idempotencia-del-envio-de-mensajes.md) | Idempotencia del envío de mensajes con `Idempotency-Key` |
 
 Un ADR nuevo lleva el número siguiente y el mismo formato. Si una decisión cambia, se agrega una sección "Actualización" con la fecha al ADR original, sin borrar lo anterior (ver el ADR 0008).
 
