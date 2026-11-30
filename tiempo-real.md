@@ -191,3 +191,17 @@ Recurso: canal de texto (`channel_id`). Se suscribe a un canal quien tiene acces
 **Servidor suspendido en vivo:** con `servers.server.suspended`, mensajes da de baja las suscripciones de todos a los canales de ese servidor y manda, por cada canal, el mismo `error` 423 de [servidor suspendido](#servidor-suspendido). No manda `messages.access_revoked`, porque el servidor sigue existiendo y puede volver.
 
 **Usuario suspendido:** con `auth.user.suspended`, mensajes cierra todas las conexiones del usuario con `4403`.
+
+### Cambios en un servidor
+
+```json
+{"type": "messages.server_updated", "server_id": "<uuid>", "change": "settings"}
+```
+
+- **Cuándo se manda:** cuando cambia algo de un servidor que sus miembros ven en la barra lateral. Mensajes consume los eventos del bus ([eventos](eventos.md#serversserverupdated)):
+  - `servers.server.updated` (nombre, ícono o banner): `change: "settings"`;
+  - `servers.channel.*`, `servers.channels.reordered` y `servers.category.*`: `change: "channels"`.
+- **A quién:** a cada conexión suscripta a algún canal de ese servidor, una sola vez aunque tenga varios abiertos. No cambia ninguna suscripción.
+- **Qué hace el cliente:** vuelve a pedir por HTTP la lista de servidores (`settings`) o los canales y las categorías del servidor (`channels`). Si el canal abierto ya no existe, pasa a otro.
+- **Varias instancias:** igual que la pérdida de acceso, por el Pub/Sub de tiempo real, en un span `ws.server_updated` que continúa la traza del evento.
+- **No se garantiza la entrega:** si el socket estaba caído, el cliente ve el cambio la próxima vez que cargue ese servidor.
