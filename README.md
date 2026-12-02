@@ -21,6 +21,7 @@ Este repo no tiene código ni setup, salvo las pruebas de carga en [`pruebas/car
 | [`extras.md`](extras.md) | Funcionalidades que implementamos aunque el enunciado no las pide: qué son, por qué las hicimos y dónde están |
 | [`guias/`](guias/) | Guías de usuario en PDF: [la de la app](guias/guia-de-usuario.pdf) (web y Android) y [la del backoffice](guias/guia-del-backoffice.pdf) |
 | [`bitacora.md`](bitacora.md) | Bitácora del proyecto: evolución semanal del backlog, PRs mergeados e hitos de cada checkpoint |
+| [`retrospectiva.md`](retrospectiva.md) | Retrospectiva final del proyecto: desafíos técnicos, qué salió bien y mal, aprendizajes y cierre |
 
 ## UX y diseño
 
